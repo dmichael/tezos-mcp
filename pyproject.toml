@@ -1,0 +1,108 @@
+[project]
+name = "tezos-mcp"
+version = "0.1.0"
+description = "RAG-powered MCP server for Tezos protocol specs, TZIPs, and Octez source"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "dmichael" }
+]
+keywords = [
+    "tezos",
+    "mcp",
+    "rag",
+    "protocol",
+    "tzip",
+    "octez",
+    "search",
+    "model-context-protocol",
+    "llm",
+    "embeddings",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+
+dependencies = [
+    "fastmcp>=0.4.0",
+    "lancedb>=0.6.0",
+    "sentence-transformers>=2.2.0",
+    "langchain>=0.1.0",
+    "langchain-text-splitters>=0.0.1",
+    "gitpython>=3.1.0",
+    "pyyaml>=6.0",
+    "click>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dmichael/tezos-mcp"
+Repository = "https://github.com/dmichael/tezos-mcp.git"
+Issues = "https://github.com/dmichael/tezos-mcp/issues"
+
+[project.optional-dependencies]
+ocaml = [
+    "tree-sitter>=0.20.0",
+    "tree-sitter-ocaml>=0.24.0",
+]
+voyage = [
+    "voyageai>=0.2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+tezos-mcp = "tezos_mcp.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tezos_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "C4", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "integration: requires built index (deselect with '-m not integration')",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src/tezos_mcp"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
